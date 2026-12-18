@@ -2,8 +2,9 @@
   "domain": "deep_stack_ha_ftp",
   "name": "DeepStack FTP",
   "codeowners": ["@leonunix"],
-  "documentation": "https://github.com/leonunix/devstack-ha-ftp",
+  "documentation": "https://github.com/leonunix/deepstack-ha-ftp",
   "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/leonunix/deepstack-ha-ftp/issues",
   "requirements": ["Pillow>=9.4.0", "requests>=2.28.2"],
   "version": "1.0.2"
 }

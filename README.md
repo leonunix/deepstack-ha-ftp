@@ -9,8 +9,8 @@ docker run -e VISION-DETECTION=True -v localstorage:/datastore -p 80:5000 deepqu
 
 ## 使用
 
-1. 将仓库中的 `custom_components/deep_stack_ha_ftp` 复制到 Home Assistant 配置目录的 `custom_components` 下。升级时请移出旧的 `custom_components/deepstack-ha-ftp` 文件夹。
-2. 在 `configuration.yaml` 中按下方示例配置传感器，然后重启 Home Assistant。升级时可以沿用已有的 YAML 配置。
+1. 在 Home Assistant 2026.11 及之后的版本中，打开「设置 → Marketplace → 从链接添加」，输入 `leonunix/deepstack-ha-ftp` 并安装 DeepStack FTP。使用 HACS 的旧版本可在「自定义仓库」中添加同一仓库，类型选择「集成」。手动安装时，将仓库中的 `custom_components/deep_stack_ha_ftp` 复制到 Home Assistant 配置目录的 `custom_components` 下。升级旧版时请移出 `custom_components/deepstack-ha-ftp` 文件夹。
+2. 在 `configuration.yaml` 中按下方示例配置传感器，然后重启 Home Assistant。已有 YAML 配置可继续使用。
 3. 触发摄像头上传一张图片，在 Home Assistant 的「开发者工具 → 状态」中查看对应传感器及其 `person`、`cat` 和 `image` 属性。
 
 ## 配置示例
