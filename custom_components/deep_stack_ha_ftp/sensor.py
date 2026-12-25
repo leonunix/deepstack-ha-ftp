@@ -46,6 +46,10 @@ SAVED_IMAGE = re.compile(r"deepstack_(\d{14})(?:_[0-9a-f]{32})?\.jpg")
 NETWORK_TIMEOUT = 10
 
 
+class DeepStackImageDecodeError(ValueError):
+    """Indicate that DeepStack could not decode a queued image."""
+
+
 def setup_platform(hass, config, add_entities, discovery_info=None):
     """Set up the sensor from YAML."""
     cache_directory = Path(hass.config.path("ftp", "deepstack"))
@@ -104,6 +108,19 @@ class DeepstackSensor(Entity):
                 if matches:
                     saved_image = self._save_image(image, predictions)
                 image.unlink(missing_ok=True)
+            except DeepStackImageDecodeError as err:
+                try:
+                    image.unlink(missing_ok=True)
+                except OSError as delete_err:
+                    poll_ok = False
+                    _LOGGER.warning(
+                        "Unable to delete corrupt queued image %s: %s",
+                        image.name,
+                        delete_err,
+                    )
+                else:
+                    _LOGGER.info("Deleted corrupt queued image %s: %s", image.name, err)
+                continue
             except (OSError, ValueError, KeyError, TypeError) as err:
                 _LOGGER.warning("Unable to process queued image %s: %s", image.name, err)
                 poll_ok = False
@@ -160,6 +177,16 @@ class DeepstackSensor(Entity):
             or result.get("success") is not True
             or not isinstance(result.get("predictions"), list)
         ):
+            error = result.get("error") if isinstance(result, dict) else None
+            if isinstance(error, str) and error:
+                if (
+                    result.get("success") is False
+                    and error.strip().strip('"') == "Premature end of buffer"
+                ):
+                    raise DeepStackImageDecodeError("Premature end of buffer")
+                raise ValueError(
+                    f"DeepStack did not return successful detection results: {error[:200]!r}"
+                )
             raise ValueError("DeepStack did not return successful detection results")
         return result["predictions"]
 

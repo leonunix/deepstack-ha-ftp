@@ -29,4 +29,4 @@ sensor:
 
 将示例地址和账号替换为实际值，并在 `secrets.yaml` 中设置 `camera_ftp_password`。填写 DeepStack 的服务地址和端口，插件会附加物体识别接口路径。FTP 使用端口 21，账号需要能列出、下载和删除上传目录中的图片。
 
-`save_file_folder` 可以填写绝对路径，也可以填写相对于 Home Assistant 配置目录的路径。插件会自动创建目录，并清理超过 7 天的识别结果图片。FTP 原图下载到本地后会从服务器删除，DeepStack 请求失败时，本地副本会保留到后续轮询重试。
+`save_file_folder` 可以填写绝对路径，也可以填写相对于 Home Assistant 配置目录的路径。插件会自动创建目录，并清理超过 7 天的识别结果图片。FTP 原图下载到本地后会从服务器删除。DeepStack 返回 `Premature end of buffer` 时，插件会直接删除队列中的坏图，继续处理其余图片。遇到连接超时等其他请求失败时，本地副本会保留到后续轮询重试。
